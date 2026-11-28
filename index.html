@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="sv" data-lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel Tell · Utvecklare</title>
+<meta name="description" content="Samuel Tell: backendutvecklare med fokus på Java/Spring Boot, applikationssäkerhet och DevOps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, engineer's spec sheet; confident without slogans.
+   IDEA: a control-room panel / CI pipeline: code flows through build, test, scan, deploy.
+   PICTURE: a large drawn pipeline whose stages are his real projects, with a live "signal" pulse.
+   COLOUR and TYPE: steel panel, black, white, alarm red accent; Inter Tight 600 titles, Inter body.
+   LAYOUT: name band, full-width pipeline picture, project cards, skills mapped to proof, education, contact. */
+:root{color-scheme:light dark;
+--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#ffffff,#1f2327);--ink:light-dark(#0b0d0f,#eef1f3);
+--mute:light-dark(#4a535b,#9aa4ad);--line:light-dark(#b9c2ca,#2e343a);--red:#e8251a;--deep:light-dark(#0b0d0f,#0b0d0f);--deepink:#eef1f3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html[data-lang=sv] [lang=en],html[data-lang=en] [lang=sv]{display:none!important}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:24px}
+h3{font-size:20px;line-height:1.2}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--deepink)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .me{font-family:"Inter Tight";font-weight:700;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;opacity:.85;font-size:15px;padding:10px 0}
+nav .links a:hover{opacity:1;text-decoration:underline}
+.lang{display:flex;border:1px solid #4a535b;border-radius:6px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--deepink);font:600 14px Inter;padding:8px 12px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--red);color:#fff}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.hero{background:var(--deep);color:var(--deepink);padding-bottom:0}
+.hero h1{font-size:clamp(44px,8vw,96px);font-weight:700;letter-spacing:-.02em}
+.hero .role{font-size:clamp(18px,2.2vw,24px);margin:14px 0 0;max-width:46ch;color:#c9d0d6}
+.hero .role b{color:#fff;font-weight:600}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;text-decoration:none;font-weight:600;border:1px solid #4a535b}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.pipe{margin-top:clamp(28px,4vw,48px);position:relative;height:clamp(240px,30vw,330px)}
+.pipe svg{position:absolute;inset:0;width:100%;height:100%}
+.pipe-note{font-size:13px;color:#9aa4ad;padding:10px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card .kind{font-size:13px;color:var(--mute);font-weight:500}
+.card p{margin:0;color:var(--mute)}
+.card ul{margin:0;padding-left:18px;color:var(--ink)}
+.card li{margin:3px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;background:var(--bg);border-radius:4px;padding:3px 8px}
+.card a.repo{font-weight:600;text-decoration:none;color:var(--red)}
+.card a.repo:hover{text-decoration:underline}
+.flag{border-left:4px solid var(--red)}
+.more{margin-top:18px;color:var(--mute)}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:0;border-top:1px solid var(--line)}
+.skill{padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}
+.skill h3{font-size:18px;margin-bottom:6px}
+.skill p{margin:0;color:var(--mute);font-size:15px}
+.skill .proof{display:block;margin-top:6px;font-size:14px;color:var(--ink)}
+.white{background:var(--panel)}
+.edu{display:grid;gap:0}
+.edu .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.edu .yr{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.edu p{margin:2px 0 0;color:var(--mute)}
+.about{max-width:68ch;font-size:17px}
+.contact{background:var(--deep);color:var(--deepink)}
+.contact p{color:#c9d0d6;max-width:60ch}
+.contact .list{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+footer{background:var(--deep);color:#7d8790;font-size:13px;padding:18px max(5vw,16px);border-top:1px solid #2e343a}
+@media(max-width:600px){nav{position:static}.edu .row{grid-template-columns:1fr;gap:2px}nav .links{gap:14px}}
+@media(prefers-reduced-motion:reduce){.pulse{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Huvudmeny">
+  <div class="wrap">
+    <a class="me" href="#top">Samuel Tell</a>
+    <div class="links">
+      <a href="#projekt"><span lang="sv">Projekt</span><span lang="en">Projects</span></a>
+      <a href="#kompetens"><span lang="sv">Kompetens</span><span lang="en">Skills</span></a>
+      <a href="#utbildning"><span lang="sv">Utbildning</span><span lang="en">Education</span></a>
+      <a href="#kontakt"><span lang="sv">Kontakt</span><span lang="en">Contact</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button id="btn-sv" aria-pressed="true">SV</button>
+      <button id="btn-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <h1>Samuel Tell</h1>
+    <p class="role">
+      <span lang="sv"><b>Backendutvecklare</b> med fokus på Java/Spring Boot, applikationssäkerhet och DevOps. Kandidatexamen i datavetenskap, bakgrund i energiteknik.</span>
+      <span lang="en"><b>Backend developer</b> focused on Java/Spring Boot, application security and DevOps. Bachelor's in computer science, background in energy engineering.</span>
+    </p>
+    <div class="ctas">
+      <a class="btn primary" href="#projekt"><span lang="sv">Se projekten</span><span lang="en">See the projects</span></a>
+      <a class="btn" href="https://github.com/TellSamuelSomething">GitHub</a>
+      <a class="btn" href="#kontakt"><span lang="sv">Kontakta mig</span><span lang="en">Get in touch</span></a>
+    </div>
+
+    <div class="pipe fig" aria-hidden="true"><svg id="pipe"></svg></div>
+    <p class="pipe-note">
+      <span lang="sv">Vägen kod tar i mina projekt: från commit till körande tjänst, med säkerhetskontroller på vägen.</span>
+      <span lang="en">The path code takes in my projects: from commit to running service, with security checks along the way.</span>
+    </p>
+  </div>
+</header>
+
+<section class="band" id="om">
+  <div class="wrap"><div class="about">
+    <h2><span lang="sv">Om mig</span><span lang="en">About</span></h2>
+    <p lang="sv">Jag bygger API:er och backendtjänster, främst i Java och Spring Boot, men har också arbetat med .NET/C#, Node.js och Python. Just nu fördjupar jag mig i applikationssäkerhet: jag bygger medvetet sårbara appar, utnyttjar sårbarheterna och fixar dem sedan, med automatiska säkerhetsskanningar i CI. Min bakgrund i energiteknik (reglerteknik, termodynamik, strömningslära, elkraft) gör att jag gärna jobbar där mjukvara möter fysiska system.</p>
+    <p lang="en">I build APIs and backend services, mainly in Java and Spring Boot, and have also worked with .NET/C#, Node.js and Python. Right now I'm going deep on application security: I build deliberately vulnerable apps, exploit them and then fix them, with automated security scans in CI. My background in energy engineering (control systems, thermodynamics, fluid mechanics, power engineering) means I enjoy work where software meets physical systems.</p>
+  </div></div>
+</section>
+
+<section class="band white" id="projekt">
+  <div class="wrap">
+    <h2><span lang="sv">Utvalda projekt</span><span lang="en">Selected projects</span></h2>
+    <div class="grid">
+
+      <article class="card flag">
+        <span class="kind"><span lang="sv">Applikationssäkerhet</span><span lang="en">Application security</span></span>
+        <h3>vulnerable-notes-api</h3>
+        <p lang="sv">Medvetet sårbar anteckningsapp med fem OWASP Top 10-sårbarheter, dokumenterade exploits och en åtgärdad version på en egen branch.</p>
+        <p lang="en">Deliberately vulnerable notes app with five OWASP Top 10 flaws, documented exploits and a fixed version on its own branch.</p>
+        <ul>
+          <li lang="sv">SQL-injektion, IDOR, lagrad XSS, svag JWT, lösenord i klartext</li>
+          <li lang="en">SQL injection, IDOR, stored XSS, weak JWT, plaintext passwords</li>
+          <li lang="sv">CI med CodeQL och OWASP Dependency-Check</li>
+          <li lang="en">CI with CodeQL and OWASP Dependency-Check</li>
+        </ul>
+        <div class="tags"><span>Java 21</span><span>Spring Boot 3</span><span>JWT</span><span>GitHub Actions</span></div>
+        <a class="repo" href="https://github.com/TellSamuelSomething/vulnerable-notes-api">GitHub →</a>
+      </article>
+
+      <article class="card flag">
+        <span class="kind"><span lang="sv">Applikationssäkerhet</span><span lang="en">Application security</span></span>
+        <h3>sarbar-springboot-app</h3>
+        <p lang="sv">Todo-API med sex sårbarheter i v1, var och en verifierad med en proof of concept och sedan åtgärdad med en commit per fix i v2.</p>
+        <p lang="en">Todo API with six vulnerabilities in v1, each verified with a proof of concept and then fixed with one commit per fix in v2.</p>
+        <ul>
+          <li lang="sv"><code>git diff v1-vulnerable v2-fixed</code> visar exakt varje fix</li>
+          <li lang="en"><code>git diff v1-vulnerable v2-fixed</code> shows every fix exactly</li>
+        </ul>
+        <div class="tags"><span>Java</span><span>Spring Boot</span><span>JWT</span><span>OWASP</span></div>
+        <a class="repo" href="https://github.com/TellSamuelSomething/sarbar-springboot-app">GitHub →</a>
+      </article>
+
+      <article class="card">
+        <span class="kind"><span lang="sv">Moln och infrastruktur som kod</span><span lang="en">Cloud and infrastructure as code</span></span>
+        <h3>cloud-data-pipeline</h3>
+        <p lang="sv">Händelsedriven datapipeline på AWS. All infrastruktur deklareras i Python och deployas som en CloudFormation-stack.</p>
+        <p lang="en">Event-driven data pipeline on AWS. All infrastructure is declared in Python and deployed as one CloudFormation stack.</p>
+        <ul>
+          <li lang="sv">Kö mellan uppladdning och bearbetning, dead-letter-kö med larm</li>
+          <li lang="en">Queue between upload and processing, dead-letter queue with alarm</li>
+          <li lang="sv">Testbar utan AWS-konto via moto och LocalStack</li>
+          <li lang="en">Testable without an AWS account via moto and LocalStack</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>AWS S3/SQS/DynamoDB</span><span>CloudFormation</span><span>pytest</span></div>
+        <a class="repo" href="https://github.com/TellSamuelSomething/cloud-data-pipeline">GitHub →</a>
+      </article>
+
+      <article class="card">
+        <span class="kind"><span lang="sv">Mikrotjänster och Kubernetes</span><span lang="en">Microservices and Kubernetes</span></span>
+        <h3>rockpaperscissors</h3>
+        <p lang="sv">Sten, sax, påse uppdelat i mikrotjänster (spel, bot, databas) och driftsatt i Kubernetes med images från Docker Hub.</p>
+        <p lang="en">Rock, paper, scissors split into microservices (game, bot, database) and deployed to Kubernetes with images from Docker Hub.</p>
+        <div class="tags"><span>Spring Boot</span><span>React</span><span>PostgreSQL</span><span>Docker</span><span>Kubernetes</span></div>
+        <a class="repo" href="https://github.com/TellSamuelSomething/rockpaperscissors">GitHub →</a>
+      </article>
+
+      <article class="card">
+        <span class="kind"><span lang="sv">Fullstack</span><span lang="en">Full stack</span></span>
+        <h3>personal-finance-tracker</h3>
+        <p lang="sv">App för inkomster och utgifter där varje användare bara ser sin egen data, med statistik i diagram.</p>
+        <p lang="en">Income and expense app where each user only sees their own data, with statistics in charts.</p>
+        <ul>
+          <li lang="sv">JWT, bcrypt, validering med zod, rate limiting</li>
+          <li lang="en">JWT, bcrypt, validation with zod, rate limiting</li>
+          <li lang="sv">Tester med Vitest och end-to-end med Playwright</li>
+          <li lang="en">Tests with Vitest and end-to-end with Playwright</li>
+        </ul>
+        <div class="tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
+        <a class="repo" href="https://github.com/TellSamuelSomething/personal-finance-tracker">GitHub →</a>
+      </article>
+
+      <article class="card">
+        <span class="kind"><span lang="sv">Reglerteknik</span><span lang="en">Control systems</span></span>
+        <h3>pid-thermostat-sim</h3>
+        <p lang="sv">Simulerad termostat med PID-regulator mot en termisk rumsmodell, med anti-windup, störningar och automatisk inställning via reläåterkoppling.</p>
+        <p lang="en">Simulated thermostat with a PID controller against a thermal room model, with anti-windup, disturbances and relay-feedback auto-tuning.</p>
+        <div class="tags"><span>Python</span><span>PID</span><span>Ziegler–Nichols</span><span>pytest</span></div>
+        <a class="repo" href="https://github.com/TellSamuelSomething/pid-thermostat-sim">GitHub →</a>
+      </article>
+
+    </div>
+    <p class="more">
+      <span lang="sv">Fler projekt, bland annat i .NET/C#, Kotlin och Vue, finns på</span>
+      <span lang="en">More projects, including .NET/C#, Kotlin and Vue, are on</span>
+      <a href="https://github.com/TellSamuelSomething">github.com/TellSamuelSomething</a>.
+    </p>
+  </div>
+</section>
+
+<section class="band" id="kompetens">
+  <div class="wrap">
+    <h2><span lang="sv">Kompetens</span><span lang="en">Skills</span></h2>
+    <div class="skills">
+      <div class="skill">
+        <h3>Backend</h3>
+        <p>Java, Spring Boot, REST, .NET/C#, EF Core, Node.js/Express, SQL, PostgreSQL, MongoDB</p>
+        <span class="proof"><span lang="sv">Visas i:</span><span lang="en">Shown in:</span> vulnerable-notes-api, rockpaperscissors, personal-finance-tracker</span>
+      </div>
+      <div class="skill">
+        <h3><span lang="sv">Säkerhet</span><span lang="en">Security</span></h3>
+        <p>OWASP Top 10, JWT/OAuth2, <span lang="sv">säker kodning, sårbarhetsanalys, x86-64 assembly och GDB</span><span lang="en">secure coding, vulnerability analysis, x86-64 assembly and GDB</span></p>
+        <span class="proof"><span lang="sv">Visas i:</span><span lang="en">Shown in:</span> vulnerable-notes-api, sarbar-springboot-app</span>
+      </div>
+      <div class="skill">
+        <h3>DevOps</h3>
+        <p>GitHub Actions (CI/CD), Docker, Kubernetes, <span lang="sv">infrastruktur som kod</span><span lang="en">infrastructure as code</span> (CloudFormation), CodeQL</p>
+        <span class="proof"><span lang="sv">Visas i:</span><span lang="en">Shown in:</span> rockpaperscissors, cloud-data-pipeline, vulnerable-notes-api</span>
+      </div>
+      <div class="skill">
+        <h3><span lang="sv">Moln och data</span><span lang="en">Cloud and data</span></h3>
+        <p>AWS (S3, SQS, DynamoDB, CloudWatch), LocalStack, Python, pandas, PyTorch</p>
+        <span class="proof"><span lang="sv">Visas i:</span><span lang="en">Shown in:</span> cloud-data-pipeline</span>
+      </div>
+      <div class="skill">
+        <h3>Frontend</h3>
+        <p>React, Vue, JavaScript</p>
+        <span class="proof"><span lang="sv">Visas i:</span><span lang="en">Shown in:</span> personal-finance-tracker, rockpaperscissors</span>
+      </div>
+      <div class="skill">
+        <h3><span lang="sv">System och teknik</span><span lang="en">Systems and engineering</span></h3>
+        <p lang="sv">Linux, Bash, Windows Server, inbyggda system, Matlab/Simulink, reglerteknik, lödning och elektronikmontering</p>
+        <p lang="en">Linux, Bash, Windows Server, embedded systems, Matlab/Simulink, control engineering, soldering and electronics assembly</p>
+        <span class="proof"><span lang="sv">Visas i:</span><span lang="en">Shown in:</span> pid-thermostat-sim</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band white" id="utbildning">
+  <div class="wrap">
+    <h2><span lang="sv">Utbildning</span><span lang="en">Education</span></h2>
+    <p class="about" style="margin-top:-8px;color:var(--mute)">
+      <span lang="sv">Totalt cirka 270 högskolepoäng.</span>
+      <span lang="en">About 270 ECTS credits in total.</span>
+    </p>
+    <div class="edu">
+      <div class="row">
+        <span class="yr">2026–</span>
+        <div><b lang="sv">Kurser på avancerad nivå i datavetenskap</b><b lang="en">Master's-level courses in computer science</b>
+          <p lang="sv">Bland annat mjukvarusäkerhet, molnberäkning och big data, maskininlärning med big data.</p>
+          <p lang="en">Including software security, cloud computing and big data, machine learning with big data.</p></div>
+      </div>
+      <div class="row">
+        <span class="yr">2024–2026</span>
+        <div><b lang="sv">Kandidatexamen i datavetenskap</b><b lang="en">Bachelor of Science in Computer Science</b>
+          <p>Mittuniversitetet</p></div>
+      </div>
+      <div class="row">
+        <span class="yr">2022–2024</span>
+        <div><b lang="sv">Energiteknik</b><b lang="en">Energy engineering</b>
+          <p lang="sv">Umeå universitet. Reglerteknik (PID), termodynamik, strömningslära, elkraft, inbyggda system, matematik.</p>
+          <p lang="en">Umeå University. Control systems (PID), thermodynamics, fluid mechanics, power engineering, embedded systems, mathematics.</p></div>
+      </div>
+      <div class="row">
+        <span class="yr">2021–2022</span>
+        <div><b lang="sv">Civilingenjör datateknik</b><b lang="en">MSc Engineering programme, computer engineering</b>
+          <p lang="sv">Umeå universitet</p><p lang="en">Umeå University</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="kontakt">
+  <div class="wrap">
+    <h2><span lang="sv">Kontakt</span><span lang="en">Contact</span></h2>
+    <p lang="sv">Jag söker juniora roller inom backend, applikationssäkerhet eller DevOps i Stockholmsområdet eller på distans. Hör gärna av dig.</p>
+    <p lang="en">I'm looking for junior roles in backend, application security or DevOps in the Stockholm area or remote. Feel free to reach out.</p>
+    <div class="list">
+      <a class="btn primary" href="mailto:samuel.tellll@gmail.com">samuel.tellll@gmail.com</a>
+      <a class="btn" href="https://github.com/TellSamuelSomething">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© 2026 Samuel Tell</div></footer>
+
+<script>
+{
+const root=document.documentElement;
+const setLang=l=>{root.dataset.lang=l;root.lang=l;
+  document.getElementById('btn-sv').setAttribute('aria-pressed',l==='sv');
+  document.getElementById('btn-en').setAttribute('aria-pressed',l==='en');
+  try{localStorage.setItem('lang',l)}catch(e){}};
+document.getElementById('btn-sv').addEventListener('click',()=>setLang('sv'));
+document.getElementById('btn-en').addEventListener('click',()=>setLang('en'));
+try{const s=localStorage.getItem('lang');if(s==='en'||s==='sv')setLang(s)}catch(e){}
+
+const s=document.getElementById('pipe');
+const stages=[
+  {t:'commit',sv:'Git push',en:'Git push'},
+  {t:'build',sv:'Bygg',en:'Build'},
+  {t:'test',sv:'Test',en:'Test'},
+  {t:'scan',sv:'Säkerhetsskanning',en:'Security scan',hot:1},
+  {t:'deploy',sv:'Driftsätt',en:'Deploy'},
+  {t:'run',sv:'Kör',en:'Run'}];
+const subs={commit:'GitHub',build:'Maven · Docker',test:'JUnit · pytest',scan:'CodeQL · OWASP',deploy:'Kubernetes',run:'AWS · Postgres'};
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,narrow=W<620;
+  const n=stages.length,pad=narrow?14:28;
+  let out='';
+  const pos=[];
+  if(narrow){
+    const cols=2,rows=3,cw=(W-pad*2)/cols,rh=(H-20)/rows;
+    stages.forEach((st,i)=>{const r=Math.floor(i/cols),c=r%2?cols-1-i%cols:i%cols;pos.push([pad+cw*c+cw/2,10+rh*r+rh/2])});
+  }else{
+    const bw0=Math.min(170,(W-pad*2)/n-12),x0=bw0/2+4,step=(W-x0*2)/(n-1),y=H*0.5;
+    stages.forEach((st,i)=>pos.push([x0+step*i,y+(i%2?-H*0.14:H*0.14)]));
+  }
+  const d='M'+pos.map(p=>p.join(' ')).join(' L ');
+  out+=`<path d="${d}" fill="none" stroke="#2e343a" stroke-width="${narrow?10:14}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  out+=`<path d="${d}" fill="none" stroke="#4a535b" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>`;
+  out+=`<circle class="pulse" r="6" fill="#e8251a"><animateMotion dur="7s" repeatCount="indefinite" path="${d}"/></circle>`;
+  const lang=root.dataset.lang;
+  const bw=narrow?Math.min(150,W/2-24):Math.min(170,(W-pad*2)/n-12),bh=narrow?52:64;
+  stages.forEach((st,i)=>{
+    const [x,y]=pos[i],hot=st.hot;
+    out+=`<g transform="translate(${x-bw/2},${y-bh/2})">
+      <rect x="3" y="5" width="${bw}" height="${bh}" rx="8" fill="#000" opacity=".35"/>
+      <rect width="${bw}" height="${bh}" rx="8" fill="${hot?'#e8251a':'#1f2327'}" stroke="${hot?'#ff6a5e':'#3a4248'}"/>
+      <rect width="${bw}" height="2" rx="1" fill="#fff" opacity=".18"/>
+      <text x="12" y="${narrow?22:26}" fill="#fff" font-family="Inter Tight,Inter,sans-serif" font-weight="600" font-size="${narrow?14:16}">${st[lang]}</text>
+      ${narrow&&bw<130?'':`<text x="12" y="${narrow?40:48}" fill="${hot?'#ffe1dd':'#9aa4ad'}" font-family="Inter,sans-serif" font-size="${narrow?11:12.5}">${subs[st.t]}</text>`}
+    </g>`;
+  });
+  s.innerHTML=out;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:['data-lang']});
+}
+</script>
+</body>
+</html>
